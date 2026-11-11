@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml (or .codex/config.toml in a trusted project).
+# Then run: codex mcp login openlead
+[mcp_servers.openlead]
+url = "https://mcp.openlead.ai"

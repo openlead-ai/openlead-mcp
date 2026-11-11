@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "openlead": {
+      "type": "http",
+      "url": "https://mcp.openlead.ai"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "openlead",
+  "version": "1.0.0",
+  "description": "B2B prospecting and lead generation in your agent. Describe your ideal customer or paste a website and get matching companies with sources, plus the right people at each. Check who was already contacted, save lists, export CSV. Paid searches confirm before spend.",
+  "author": {
+    "name": "Openlead",
+    "email": "contact@openlead.ai",
+    "url": "https://openlead.ai"
+  },
+  "homepage": "https://openlead.ai",
+  "repository": "https://github.com/openlead-ai/openlead-mcp",
+  "license": "MIT",
+  "keywords": [
+    "lead-generation",
+    "b2b-leads",
+    "prospecting",
+    "sales-prospecting",
+    "sales",
+    "company-search",
+    "similar-companies",
+    "lookalike-companies",
+    "ideal-customer-profile",
+    "icp",
+    "decision-makers",
+    "find-people",
+    "lead-list",
+    "outbound",
+    "gtm"
+  ],
+  "displayName": "Openlead",
+  "logo": "assets/logo.svg",
+  "tags": [
+    "sales",
+    "lead-generation",
+    "prospecting"
+  ]
+}
