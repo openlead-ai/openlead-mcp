@@ -7,7 +7,7 @@ The same server in each client's own format. None carries a key: the client sign
 | `cursor.json` | Cursor | `~/.cursor/mcp.json` |
 | `vscode.json` | VS Code | `.vscode/mcp.json` |
 | `claude-code.sh` | Claude Code | Run it in a terminal |
-| `codex.sh` | Codex CLI, IDE extension, ChatGPT desktop app | Run it in a terminal |
+| `codex.sh` | Codex | Run it in a terminal |
 | `codex-config.toml` | Codex, by hand | `~/.codex/config.toml` |
 | `other-clients.json` | Any other client that reads a JSON config | The client's MCP config |
 

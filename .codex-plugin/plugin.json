@@ -1,0 +1,57 @@
+{
+  "name": "openlead",
+  "version": "1.0.0",
+  "description": "B2B prospecting and lead generation in your agent. Describe your ideal customer or paste a website and get matching companies with sources, plus the right people at each. Check who was already contacted, save lists, export CSV. Nothing is spent until you confirm.",
+  "author": {
+    "name": "Openlead",
+    "url": "https://openlead.ai"
+  },
+  "homepage": "https://openlead.ai",
+  "repository": "https://github.com/openlead-ai/openlead-mcp",
+  "license": "MIT",
+  "keywords": [
+    "lead-generation",
+    "b2b-leads",
+    "prospecting",
+    "sales-prospecting",
+    "sales",
+    "company-search",
+    "similar-companies",
+    "lookalike-companies",
+    "ideal-customer-profile",
+    "icp",
+    "decision-makers",
+    "find-people",
+    "lead-list",
+    "outbound",
+    "gtm"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Openlead",
+    "shortDescription": "Find B2B leads in plain words",
+    "longDescription": "Openlead finds your next customers from a description in plain words. Say who you sell to, or paste a website, and get companies that match, each with a one-sentence reason and the page it was found on, plus the right people at each company.\n\nWhat you can ask\n- \"Find 25 dental clinics in Berlin that offer implants.\"\n- \"Find companies like the customers of acme.com.\"\n- \"Who runs sales at these companies? Show heads of sales and founders.\"\n- \"Which of these people did we already contact? Save the rest to a list and export it as CSV.\"\n\nHow it works\n- Search companies by description, website, industry, size, location or tech stack. Searches read the live web, so every company comes with its source.\n- Find people by title, seniority, department or location at the companies you found.\n- Check who was already contacted or exported, save companies or people to lists, and export a list as a CSV file.\n\nWhat you need\nAn Openlead account. Sign in when you connect and pick the workspace to work in. You can disconnect it at any time under Connected agents.\n\nWhat it does not do\nIt does not send emails, sync a CRM, or return email addresses or phone numbers.",
+    "developerName": "Karmastudio LLC",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Search companies that match a description or a website's customers, each with the page it was found on",
+      "See what a search would use from this month's companies and credits before it runs",
+      "Find people at the companies you found, by title, seniority, department or location",
+      "Check who your workspace already contacted or exported",
+      "Save companies or people to lists and export a list as a CSV file",
+      "Read what your plan has left this month"
+    ],
+    "websiteURL": "https://openlead.ai",
+    "supportURL": "https://openlead.ai/support",
+    "privacyPolicyURL": "https://openlead.ai/privacy",
+    "termsOfServiceURL": "https://openlead.ai/terms",
+    "defaultPrompt": [
+      "Find 25 B2B software companies in Germany with 11 to 50 employees that sell to dental clinics",
+      "Find companies like the customers of this website, then show the head of sales at each",
+      "Check who we already contacted at these companies and export the rest as a CSV list"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}
