@@ -5,3 +5,7 @@ node_modules/
 *.log
 .idea/
 .vscode/
+
+# MCP Registry publishing: the signing key and the token files mcp-publisher writes
+*.pem
+.mcpregistry_*

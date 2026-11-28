@@ -3,7 +3,17 @@
   "mcpServers": {
     "openlead": {
       "type": "streamable-http",
-      "url": "https://mcp.openlead.ai"
+      "url": "https://mcp.openlead.ai",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

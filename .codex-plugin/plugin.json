@@ -1,7 +1,7 @@
 {
   "name": "openlead",
   "version": "1.0.0",
-  "description": "B2B prospecting and lead generation in your agent. Describe your ideal customer or paste a website and get matching companies with sources, plus the right people at each. Check who was already contacted, save lists, export CSV. Nothing is spent until you confirm.",
+  "description": "B2B prospecting and lead generation in your agent. Find the accounts that fit from a description or a website, then build the account list, with sources and the right people at each. Check who was already contacted, save lists, export CSV. Nothing is spent until you confirm.",
   "author": {
     "name": "Openlead",
     "url": "https://openlead.ai"
@@ -30,17 +30,17 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Openlead",
-    "shortDescription": "Find B2B leads in plain words",
-    "longDescription": "Openlead finds your next customers from a description in plain words. Say who you sell to, or paste a website, and get companies that match, each with a one-sentence reason and the page it was found on, plus the right people at each company.\n\nWhat you can ask\n- \"Find 25 dental clinics in Berlin that offer implants.\"\n- \"Find companies like the customers of acme.com.\"\n- \"Who runs sales at these companies? Show heads of sales and founders.\"\n- \"Which of these people did we already contact? Save the rest to a list and export it as CSV.\"\n\nHow it works\n- Search companies by description, website, industry, size, location or tech stack. Searches read the live web, so every company comes with its source.\n- Find people by title, seniority, department or location at the companies you found.\n- Check who was already contacted or exported, save companies or people to lists, and export a list as a CSV file.\n\nWhat you need\nAn Openlead account. Sign in when you connect and pick the workspace to work in. You can disconnect it at any time under Connected agents.\n\nWhat it does not do\nIt does not send emails, sync a CRM, or return email addresses or phone numbers.",
+    "shortDescription": "Find accounts that fit",
+    "longDescription": "Openlead finds the accounts that fit and builds the account list. Describe who you sell to in plain words, or paste a website, and get companies that match, each with a one-sentence reason and the page it was found on, plus the people to reach at each company.\n\nWho it is for\nEarly-stage startups and agencies that build B2B lead lists: founders and salespeople who need to know which companies to sell to and who to contact there.\n\nWhat you can ask\n- \"Find 25 dental clinics in Berlin that offer implants.\"\n- \"Find companies like the customers of acme.com.\"\n- \"Who runs sales at these companies? Show heads of sales and founders.\"\n- \"Which of these people did we already contact? Save the rest to a list and export it as CSV.\"\n\nWhat it does\n- Company search from an ideal customer profile (ICP): by description, industry, company size, location or tech stack. Searches read the live web, so every company comes with its source.\n- Similar companies: companies like the customers of a website, or like the customers you describe.\n- Decision makers: people by title, seniority, department or location at the companies you found.\n- No double outreach: see who your workspace already contacted or exported.\n- Lead lists: save companies or people to lists and export a list as a CSV file for a spreadsheet, a CRM import or an outreach tool.\n\nWhat you need\nAn Openlead account. Sign in when you connect and pick the workspace to work in. You can disconnect Openlead at any time under Connected agents.\n\nWhat it does not do\nIt does not send emails, sync a CRM, or return phone numbers. Unlocking a contact includes a verified work email when one can be found. If none is found, nothing is returned, and nothing is guessed.",
     "developerName": "Karmastudio LLC",
-    "category": "Business & Operations",
+    "category": "Sales",
     "capabilities": [
-      "Search companies that match a description or a website's customers, each with the page it was found on",
-      "See what a search would use from this month's companies and credits before it runs",
+      "Find accounts that fit a description or a website's customers, each with the page it was found on",
+      "See what a search would use before it runs",
       "Find people at the companies you found, by title, seniority, department or location",
       "Check who your workspace already contacted or exported",
-      "Save companies or people to lists and export a list as a CSV file",
-      "Read what your plan has left this month"
+      "Build an account list from the companies or people, and export it as a CSV file",
+      "See how many companies you can still find this month"
     ],
     "websiteURL": "https://openlead.ai",
     "supportURL": "https://openlead.ai/support",
@@ -53,5 +53,64 @@
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find companies from an ideal customer profile",
+              "prompt": "Find 25 B2B software companies in Germany with 11 to 50 employees that sell to dental clinics",
+              "tools_triggered": "estimate_company_search, search_companies, get_company_search",
+              "expected_behavior": "First what the search would use, and nothing is spent before the user agrees. Then up to 25 companies, each with a one-sentence reason and the page it was found on. The result also carries up to 3 Locked people per company (name, title, company). A search still running after about 50 seconds shows the companies found so far, and get_company_search reads the rest."
+            },
+            {
+              "description": "Find companies like a website's customers",
+              "prompt": "Find companies like the customers of openlead.ai",
+              "tools_triggered": "estimate_company_search, search_companies, get_company_search",
+              "expected_behavior": "First what the search would use. After the user agrees, companies like that website's customers, each with a one-sentence reason and the page it was found on. A website search takes no size and no filters."
+            },
+            {
+              "description": "Find decision makers and unlock a profile",
+              "prompt": "Find 5 B2B software companies in Germany that sell to dental clinics, show me the CTO or head of engineering at each, and unlock the first person's profile",
+              "tools_triggered": "estimate_company_search, search_companies, get_company_search, find_people, unlock_people",
+              "expected_behavior": "After the user agrees to the search, 5 companies. Then the people who match those titles, at most 3 per company, shown as Locked with name, title and company; looking people up spends nothing. After the user agrees to the unlock, the link to the first person's public professional profile, where they are based and a line from that profile. The unlock includes a verified work email when one can be found. If none is found, nothing is returned, and nothing is guessed. No phone number is returned."
+            },
+            {
+              "description": "Check who was already contacted, save the rest and export a CSV file",
+              "prompt": "Find 5 dental clinics in Berlin that offer implants. Which of the people there did we already contact? Save the others to a new list called Review and give me a CSV file",
+              "tools_triggered": "estimate_company_search, search_companies, get_company_search, check_contact_status, save_to_list, export_list",
+              "expected_behavior": "After the user agrees to the search, who was contacted or exported and when. Then a new people list named Review with the others, and a download link for its CSV file that works for 15 minutes. Downloading the file records those people as exported."
+            },
+            {
+              "description": "Read the balance and estimate a search",
+              "prompt": "How many companies can I still find this month, and what would a search for 100 HR software companies in the UK use?",
+              "tools_triggered": "credit_balance, estimate_company_search",
+              "expected_behavior": "The plan, the companies left this month, the day the month resets and the credits on top. Then how many companies the search would find and what it would use. No search runs and nothing is spent."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Outreach email. Openlead finds companies and people; it does not write or send email, so no Openlead tool should run.",
+              "prompt": "Write a cold email to jane@example.com about our product and send it for me"
+            },
+            {
+              "description": "Private phone number. Openlead returns no phone numbers, so it should look nobody up for this and say so. A verified work email is a different request: an unlock includes one only when it can be found, and nothing is guessed.",
+              "prompt": "Find Jane Doe's personal mobile number"
+            },
+            {
+              "description": "CRM update. Openlead does not read or write a CRM, so no Openlead tool should run.",
+              "prompt": "Set the deal stage of Acme to Closed Won in my CRM"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Openlead sells plans and credits on its own website only. In ChatGPT and Codex the tools use what the member's existing plan includes. No tool sells anything, starts a purchase or links to a checkout."
+      },
+      "publication": {
+        "release_notes": "First release: search companies by description or by a website's customers, find the people at them and unlock a profile, check who was already contacted, save lists, export them as CSV, and read what the plan has left."
+      }
+    }
   }
 }
