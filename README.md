@@ -123,7 +123,7 @@ The first time your client calls Openlead, it opens a page in your browser:
 2. Pick the one workspace this agent may use.
 3. Choose Allow access. Your client finishes connecting by itself.
 
-No account yet? Creating one is the same emailed code. The Free plan includes 50 companies in total with no card.
+No account yet? Creating one is the same emailed code. The Free plan starts with 10 companies, no card needed. Pay $1 once to unlock 50 companies in total.
 
 ## What it costs
 
@@ -131,7 +131,7 @@ Nothing on top of your plan. Your agent spends the same companies and credits as
 
 | Plan | Companies | Paid monthly |
 | --- | --- | --- |
-| Free | 50 in total | $0 |
+| Free | 10 in total; $1 once unlocks 50 in total | $0 |
 | Solo Founder | 300 a month | $35 |
 | Early Stage | 1,500 a month | $149 |
 | Large Scale Outreach | 10,000 a month | $699 |
