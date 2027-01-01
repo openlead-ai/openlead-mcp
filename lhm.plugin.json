@@ -1,0 +1,19 @@
+{
+  "identifier": "openlead-ai-openlead-mcp",
+  "name": "Openlead",
+  "version": "1.0.0",
+  "description": "B2B lead generation and prospecting: find companies like your customers and the people to contact.",
+  "author": "Karmastudio LLC",
+  "authorUrl": "https://github.com/openlead-ai",
+  "category": "business",
+  "homepage": "https://openlead.ai",
+  "cloudEndpoint": "https://mcp.openlead.ai",
+  "icon": "https://openlead.ai/openlead-icon.png",
+  "tags": [
+    "sales",
+    "prospecting",
+    "lead-generation",
+    "b2b",
+    "crm"
+  ]
+}
